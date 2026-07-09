@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Local Community Event Portal</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <header id="mainHeader">
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#events">Events</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+      <a href="help.html" target="_blank">Help</a>
+    </nav>
+  </header>
+
+  <!-- Main -->
+  <main id="home">
+    <div id="welcomeBanner">
+      <h1 style="color: red;">Welcome to the Community Portal</h1>
+      <p class="highlight">Find local events, register, and save preferences.</p>
+      <span style="color: red; font-weight: bold;">Special offer: free entry for first-time volunteers.</span>
+    </div>
+
+    <section id="events">
+      <h2>Community Events</h2>
+      <label>Filter
+        <select id="categoryFilter">
+          <option value="all">All</option>
+          <option value="music">Music</option>
+          <option value="workshop">Workshop</option>
+          <option value="sports">Sports</option>
+        </select>
+      </label>
+      <input id="quickSearch" placeholder="Quick search by name">
+      <div id="loading" hidden>Loading events...</div>
+      <div id="eventCards" class="event-grid"></div>
+    </section>
+
+    <section id="gallery">
+      <h2>Past Event Gallery</h2>
+      <table>
+        <caption>Memories from recent city events</caption>
+        <tr>
+          <td><img class="event-img" src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=300" alt="music crowd" title="Music Night" ondblclick="enlargeImage(this)"></td>
+          <td><img class="event-img" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?w=300" alt="workshop" title="Workshop" ondblclick="enlargeImage(this)"></td>
+          <td><img class="event-img" src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=300" alt="sports" title="Sports Day" ondblclick="enlargeImage(this)"></td>
+        </tr>
+        <tr>
+          <td>Music Night</td>
+          <td>Skills Workshop</td>
+          <td>Sports Day</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="register">
+      <h2>Event Registration</h2>
+      <form id="registrationForm">
+        <label>Name <input name="name" required autofocus placeholder="Your name"></label>
+        <label>Email <input name="email" type="email" required placeholder="you@example.com"></label>
+        <label>Phone <input id="phone" name="phone" onblur="validatePhone()" placeholder="10 digit phone"></label>
+        <label>Date <input name="date" type="date" required></label>
+        <label>Event Type
+          <select id="eventType" name="eventType" required onchange="showFee(); savePreference();">
+            <option value="">Choose</option>
+            <option value="music">Music</option>
+            <option value="workshop">Workshop</option>
+            <option value="sports">Sports</option>
+          </select>
+        </label>
+        <p id="fee"></p>
+        <label>Message <textarea name="message" id="feedback" placeholder="Tell us what you need"></textarea></label>
+        <p id="charCount">0 characters</p>
+        <button id="registerBtn" type="submit">Register</button>
+        <button type="button" onclick="clearPreferences()">Clear Preferences</button>
+        <output id="confirmation"></output>
+        <p id="formError" class="error"></p>
+      </form>
+    </section>
+
+    <section id="media">
+      <h2>Video Invite</h2>
+      <video controls width="420" oncanplay="videoReady()">
+        <source src="promo.mp4" type="video/mp4">
+      </video>
+      <p id="videoStatus"></p>
+    </section>
+
+    <section id="map">
+      <h2>Nearby Events</h2>
+      <button onclick="findNearbyEvents()">Find Nearby Events</button>
+      <p id="coordinates"></p>
+    </section>
+
+    <section class="news">
+      <h2>Community Bulletin</h2>
+      <p>Residents are invited to participate in volunteer drives, cultural programs, sports meets, and neighborhood planning workshops. The portal is updated weekly with new sessions and community services.</p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact">
+    <p>Contact: city-events@example.com</p>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

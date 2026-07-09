@@ -1,0 +1,7 @@
+<article class="card course" [ngClass]="cardClasses" [ngStyle]="{'border-left-color': borderColor}">
+  <h2>{{ course.name }}</h2><p>{{ course.code }} | {{ course.credits | creditLabel }}</p>
+  <span [ngSwitch]="course.gradeStatus"><b *ngSwitchCase="'passed'">Passed</b><b *ngSwitchCase="'failed'">Failed</b><b *ngSwitchDefault>Pending</b></span>
+  <p *ngIf="isExpanded">Detailed syllabus and instructor information are available after enrollment.</p>
+  <button (click)="isExpanded = !isExpanded">Show Details</button>
+  <button (click)="enrollRequested.emit(course.id)">Enroll</button>
+</article>

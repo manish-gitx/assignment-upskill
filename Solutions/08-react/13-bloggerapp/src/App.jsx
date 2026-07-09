@@ -1,0 +1,3 @@
+const books=['Master React','Deep Work']; const blogs=['React Keys','Conditional Rendering']; const courses=['Angular','Spring Boot'];
+function Section({title,items}){return <div className="card"><h2>{title}</h2>{items.length ? items.map(i=><p key={i}>{i}</p>) : <p>No data</p>}</div>}
+export default function App(){const showAll=true; const selected='books'; return <main><h1>Blogger App</h1>{showAll && <><Section title="Book Details" items={books}/><Section title="Blog Details" items={blogs}/><Section title="Course Details" items={courses}/></>}{!showAll ? (selected==='books' ? <Section title="Book Details" items={books}/> : <Section title="Course Details" items={courses}/>) : null}</main>}

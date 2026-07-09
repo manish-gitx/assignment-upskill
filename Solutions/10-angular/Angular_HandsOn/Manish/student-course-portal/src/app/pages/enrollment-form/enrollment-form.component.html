@@ -1,0 +1,14 @@
+<section class="page"><h1>Enrollment Request</h1>
+  <form #enrollForm="ngForm" (ngSubmit)="onSubmit(enrollForm)" class="card">
+    <label>Name<input name="studentName" ngModel required minlength="3" #nameCtrl="ngModel"></label>
+    <span *ngIf="nameCtrl.touched && nameCtrl.errors?.['required']">Name is required</span>
+    <span *ngIf="nameCtrl.touched && nameCtrl.errors?.['minlength']">Name must be at least 3 characters</span>
+    <label>Email<input name="studentEmail" ngModel required email></label>
+    <label>Course ID<input name="courseId" type="number" ngModel required></label>
+    <label>Semester<select name="preferredSemester" ngModel required><option>Odd</option><option>Even</option></select></label>
+    <label><input name="agreeToTerms" type="checkbox" ngModel required> Agree to terms</label>
+    <button type="submit" [disabled]="enrollForm.invalid">Submit</button><button type="button" (click)="enrollForm.resetForm()">Reset</button>
+  </form>
+  <div *ngIf="submitted" class="card">Enrollment request submitted successfully!</div>
+  <form [formGroup]="reactiveForm" class="card"><h2>Reactive Form</h2><input formControlName="studentName"><input formControlName="studentEmail"><button type="button" (click)="addSkill()">Add Skill</button><div formArrayName="skills"><input *ngFor="let skill of skills.controls; let i = index" [formControlName]="i"></div></form>
+</section>

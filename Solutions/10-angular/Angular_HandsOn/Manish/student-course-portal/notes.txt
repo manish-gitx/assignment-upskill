@@ -1,0 +1,9 @@
+angular.json: Angular workspace build/test/serve configuration.
+tsconfig.json: TypeScript compiler settings shared by the workspace.
+tsconfig.app.json: TypeScript settings for application compilation.
+package.json: npm scripts and dependencies.
+src/main.ts: application bootstrap entry point.
+src/app/app.config.ts: standalone application providers and routing.
+src/app/app.component.ts: root shell component.
+src/index.html: host HTML page where Angular mounts the app.
+Production budgets warn or fail builds when bundles exceed configured size thresholds.

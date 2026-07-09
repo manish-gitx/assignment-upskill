@@ -1,0 +1,6 @@
+body { margin: 0; font-family: Arial, sans-serif; background: #f6f8fb; color: #1f2937; }
+main { max-width: 960px; margin: 0 auto; padding: 32px; }
+h1 { color: #0f766e; }
+button { margin: 6px; padding: 8px 12px; border: 1px solid #0f766e; background: #0f766e; color: white; border-radius: 4px; cursor: pointer; }
+input, select { padding: 8px; margin: 6px; }
+.card { background: white; border: 1px solid #d8dee9; border-radius: 6px; padding: 16px; margin: 12px 0; }

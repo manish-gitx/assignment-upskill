@@ -1,0 +1,194 @@
+/* Global reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base and typography styles */
+body {
+  background: #f2f8fb url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1400") center/cover fixed;
+  color: #172033;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header styles */
+#mainHeader {
+  background: rgba(10, 67, 99, 0.94);
+  padding: 16px;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+  list-style-type: none;
+}
+
+nav a:link,
+nav a:visited {
+  color: white;
+  text-decoration: none;
+}
+
+nav a:hover,
+nav a:active {
+  text-decoration: underline;
+}
+
+main {
+  width: min(1100px, 94vw);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+section,
+#welcomeBanner,
+footer {
+  padding: 24px;
+}
+
+h2 {
+  background: linear-gradient(90deg, #0f766e, #2563eb);
+  color: white;
+  font-size: 1.5rem;
+  padding: 10px;
+  text-align: left;
+}
+
+h3,
+p {
+  letter-spacing: 0;
+}
+
+.highlight {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+#welcomeBanner {
+  background: #dbeafe;
+}
+
+/* Event card styles */
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.eventCard {
+  border: 1px solid #bfd7e6;
+  border-radius: 6px;
+  margin: 8px 0;
+  padding: 16px;
+  background: white;
+}
+
+.eventCard button,
+.cta-button {
+  background-color: #007bff;
+  border: 0;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+  padding: 8px 12px;
+}
+
+/* Gallery and table styles */
+table {
+  border-collapse: collapse;
+  text-align: center;
+  width: 100%;
+}
+
+th,
+td {
+  border: 1px solid #93a4b7;
+  padding: 10px;
+}
+
+tr:nth-child(even) {
+  background: #eef6ff;
+}
+
+.event-img {
+  border: 3px solid #0f766e;
+  max-width: 100%;
+  transition: transform 0.2s;
+}
+
+.event-img.enlarged {
+  transform: scale(1.15);
+}
+
+/* Form styles */
+form {
+  border: 1px solid #bfd7e6;
+  margin-top: 12px;
+  padding: 18px;
+}
+
+label {
+  display: block;
+  margin: 10px 0;
+}
+
+input,
+select,
+textarea {
+  display: block;
+  margin-top: 4px;
+  max-width: 440px;
+  padding: 8px;
+  width: 100%;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 3px solid #93c5fd;
+}
+
+.error {
+  color: #b91c1c;
+}
+
+.hidden-example {
+  visibility: hidden;
+}
+
+.none-example {
+  display: none;
+}
+
+/* CSS3 multi-column exercise */
+.news p {
+  column-count: 2;
+  column-gap: 30px;
+  column-rule: 1px solid gray;
+}
+
+footer {
+  background: #172033;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+  }
+
+  .event-grid {
+    grid-template-columns: 1fr;
+  }
+
+  body {
+    font-size: 0.95rem;
+  }
+
+  .event-img {
+    width: 70vw;
+  }
+}

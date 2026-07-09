@@ -1,0 +1,2 @@
+const offices=[{name:'DBS',rent:50000,address:'Chennai'},{name:'WeWork',rent:85000,address:'Bengaluru'},{name:'Regus',rent:62000,address:'Hyderabad'}];
+export default function App(){return <main><h1>Office Space Rental</h1><img alt="office" src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900" style={{width:'100%',maxHeight:260,objectFit:'cover',borderRadius:6}}/>{offices.map(o=><div className="card" key={o.name}><h2>{o.name}</h2><p style={{color:o.rent<60000?'red':'green'}}>Rent: Rs. {o.rent}</p><p>{o.address}</p></div>)}</main>}

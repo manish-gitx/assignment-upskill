@@ -1,0 +1,5 @@
+[
+  { "name": "Jazz Evening", "date": "2027-02-12", "category": "music", "seats": 25, "location": "Central Park", "fee": 10 },
+  { "name": "Baking Workshop", "date": "2027-03-03", "category": "workshop", "seats": 12, "location": "Town Hall", "fee": 20 },
+  { "name": "Community Marathon", "date": "2027-04-18", "category": "sports", "seats": 40, "location": "City Stadium", "fee": 5 }
+]
